@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ashirvad Calc" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%231e3a8a'/%3E%3Crect x='36' y='28' width='120' height='136' rx='18' fill='%23ffffff'/%3E%3Crect x='50' y='44' width='92' height='32' rx='8' fill='%23dbeafe'/%3E%3Ctext x='96' y='67' font-size='20' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%231e3a8a'%3E%E2%82%B9%20CALC%3C/text%3E%3Crect x='50' y='88' width='24' height='22' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='88' width='24' height='22' rx='5' fill='%23e2e8f0'/%3E%3Crect x='118' y='88' width='24' height='22' rx='5' fill='%23e2e8f0'/%3E%3Crect x='50' y='120' width='24' height='22' rx='5' fill='%23e2e8f0'/%3E%3Crect x='84' y='120' width='24' height='22' rx='5' fill='%23e2e8f0'/%3E%3Crect x='118' y='120' width='24' height='22' rx='5' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%231e3a8a'/%3E%3Crect x='36' y='28' width='120' height='136' rx='18' fill='%23ffffff'/%3E%3Crect x='50' y='44' width='92' height='32' rx='8' fill='%23dbeafe'/%3E%3Ctext x='96' y='67' font-size='20' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%231e3a8a'%3E%E2%82%B9%20CALC%3C/text%3E%3Crect x='50' y='88' width='24' height='22' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='88' width='24' height='22' rx='5' fill='%23e2e8f0'/%3E%3Crect x='118' y='88' width='24' height='22' rx='5' fill='%23e2e8f0'/%3E%3Crect x='50' y='120' width='24' height='22' rx='5' fill='%23e2e8f0'/%3E%3Crect x='84' y='120' width='24' height='22' rx='5' fill='%23e2e8f0'/%3E%3Crect x='118' y='120' width='24' height='22' rx='5' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ashirvad%20Shop%20Calculator%20%26%20Khata%22%2C%22short_name%22%3A%22Ashirvad%20Calc%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%231e3a8a%22%2C%22start_url%22%3A%22.%2F%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'42'%2520fill%3D'%25231e3a8a'%2F%253E%253Crect%2520x%3D'36'%2520y%3D'28'%2520width%3D'120'%2520height%3D'136'%2520rx%3D'18'%2520fill%3D'%2523ffffff'%2F%253E%253Crect%2520x%3D'50'%2520y%3D'44'%2520width%3D'92'%2520height%3D'32'%2520rx%3D'8'%2520fill%3D'%2523dbeafe'%2F%253E%253Ctext%2520x%3D'96'%2520y%3D'67'%2520font-size%3D'20'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%2520text-anchor%3D'middle'%2520fill%3D'%25231e3a8a'%253E%25E2%2582%25B9%2520CALC%253C%2Ftext%253E%253Crect%2520x%3D'50'%2520y%3D'88'%2520width%3D'24'%2520height%3D'22'%2520rx%3D'5'%2520fill%3D'%2523f59e0b'%2F%253E%253Crect%2520x%3D'84'%2520y%3D'88'%2520width%3D'24'%2520height%3D'22'%2520rx%3D'5'%2520fill%3D'%2523e2e8f0'%2F%253E%253Crect%2520x%3D'118'%2520y%3D'88'%2520width%3D'24'%2520height%3D'22'%2520rx%3D'5'%2520fill%3D'%2523e2e8f0'%2F%253E%253Crect%2520x%3D'50'%2520y%3D'120'%2520width%3D'24'%2520height%3D'22'%2520rx%3D'5'%2520fill%3D'%2523e2e8f0'%2F%253E%253Crect%2520x%3D'84'%2520y%3D'120'%2520width%3D'24'%2520height%3D'22'%2520rx%3D'5'%2520fill%3D'%2523e2e8f0'%2F%253E%253Crect%2520x%3D'118'%2520y%3D'120'%2520width%3D'24'%2520height%3D'22'%2520rx%3D'5'%2520fill%3D'%252310b981'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <title>Ashirvad Price List, Calculator & Khata</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 145px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.28);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 14px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+
+    .btn-add-top {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-add-top:active {
+      transform: scale(0.96);
+    }
+
+    .header-meta {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: #e0f2fe;
+      flex-wrap: wrap;
+    }
+
+    .badge-live {
+      background: rgba(250, 204, 21, 0.22);
+      color: #fef08a;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 12px 24px;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    /* Search & Controls */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 38px 12px 40px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Category Pills */
+    .cat-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      scrollbar-width: none;
+    }
+
+    .cat-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Default Discount Panel */
+    .discount-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .discount-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .discount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .discount-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .disc-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .disc-box label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .disc-input-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .disc-input-row input {
+      width: 52px;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--primary-dark);
+      background: #fff;
+    }
+
+    .quick-fit-btns {
+      display: flex;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .fit-qbtn {
+      flex: 1;
+      padding: 2px 0;
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid #fcd34d;
+      background: #fef3c7;
+      color: #92400e;
+      cursor: pointer;
+    }
+
+    .fit-qbtn.active {
+      background: #d97706;
+      color: #fff;
+      border-color: #d97706;
+    }
+
+    /* Item Cards */
+    .items-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .items-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .item-card.in-cart {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .item-thumb {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+
+    .item-thumb.bg-cpvc { background: #fffbeb; border-color: #fde68a; }
+    .item-thumb.bg-upvc { background: #f0f9ff; border-color: #bae6fd; }
+    .item-thumb.bg-swr  { background: #f1f5f9; border-color: #cbd5e1; }
+    .item-thumb.bg-tank { background: #faf5ff; border-color: #e9d5ff; }
+
+    .item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cam-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .tag-cpvc { background: #fef3c7; color: #92400e; }
+    .tag-upvc { background: #e0f2fe; color: #075985; }
+    .tag-swr  { background: #d1fae5; color: #065f46; }
+    .tag-tank { background: #f3e8ff; color: #6b21a8; }
+
+    .item-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .item-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .item-size {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .mrp-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .mrp-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .mrp-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .btn-edit-rate {
+      margin-top: 4px;
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: 8px;
+      border: 1px solid #fcd34d;
+      background: #fef3c7;
+      color: #92400e;
+      cursor: pointer;
+    }
+
+    .btn-del-custom {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 12px;
+      cursor: pointer;
+      margin-left: 4px;
+      font-weight: 800;
+    }
+
+    .rate-updated {
+      font-size: 9px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .card-bottom {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .less-control {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .less-control input {
+      width: 48px;
+      padding: 5px 4px;
+      text-align: center;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      background: #f8fafc;
+    }
+
+    .calc-prices {
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .less-amt {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .final-rate {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      background: var(--primary-light);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .qty-stepper button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--primary-dark);
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .qty-stepper button.plus {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .qty-stepper span {
+      min-width: 26px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    /* Sticky Bill Bar */
+    .bill-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 60px;
+      z-index: 28;
+      background: #0f172a;
+      color: #fff;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.25);
+    }
+
+    .bill-bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bill-summary {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.25;
+    }
+
+    .bill-summary strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .bill-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-clear-cart {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-view-bill {
+      background: #10b981;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 60px;
+      z-index: 30;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-btn .ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Khata & Account Styles */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sum-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .sum-card .lbl {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .sum-card .val {
+      font-size: 15px;
+      font-weight: 900;
+      margin-top: 3px;
+    }
+
+    .sum-card.jama { background: var(--success-bg); border-color: #a7f3d0; }
+    .sum-card.jama .val { color: var(--success); }
+    .sum-card.udhar { background: var(--danger-bg); border-color: #fecaca; }
+    .sum-card.udhar .val { color: var(--danger); }
+    .sum-card.bikri .val { color: var(--primary-dark); }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-card h2 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-success {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 11px;
+      background: var(--success);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      padding: 10px 14px;
+      border: 1px solid #fecaca;
+      border-radius: 11px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .khata-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+    }
+
+    .khata-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .khata-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .khata-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .khata-due {
+      font-size: 14px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .due-red { background: var(--danger-bg); color: var(--danger); }
+    .due-green { background: var(--success-bg); color: var(--success); }
+
+    .khata-foot {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-wa { background: #dcfce7; color: #166534; }
+    .mini-paid { background: #dbeafe; color: #1e40af; }
+    .mini-del { background: #fee2e2; color: #991b1b; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 540px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      border-radius: 22px 22px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 540px) {
+      .modal-box {
+        border-radius: 20px;
+      }
+    }
+
+    .modal-head {
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bill-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+
+    .empty-box {
+      background: #fff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden file input for real photo upload -->
+  <input type="file" id="photoUploadInput" accept="image/*" style="display:none" />
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🧮</div>
+          <div class="brand-text">
+            <h1 id="headerShopName">Ashirvad Shop Calculator</h1>
+            <p>Building Price List • w.e.f. 1st Apr 2026</p>
+          </div>
+        </div>
+        <button type="button" class="btn-add-top" id="openAddItemBtn">+ Naya Item</button>
+      </div>
+      <div class="header-meta">
+        <span id="liveISTClock">Loading IST Date &amp; Time...</span>
+        <span class="badge-live" id="showingBadge">Showing 0 items</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- TAB 1: RATES & CALCULATOR -->
+    <section id="view-calc" class="tab-view active">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Item name, size (1/2, 4 inch), ya part no. search karein..." />
+        <button type="button" class="clear-search" id="clearSearchBtn" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="cat-scroll" id="categoryBar"></div>
+
+      <!-- Default % Less Controls -->
+      <div class="discount-panel">
+        <div class="discount-panel-head">
+          <span>Category Default Less (%)</span>
+          <button type="button" class="btn-link" id="applyAllDefaultsBtn">Apply to All</button>
+        </div>
+        <div class="discount-grid">
+          <div class="disc-box">
+            <label for="def-cpvc_pipes">CPVC Pipes (%)</label>
+            <div class="disc-input-row">
+              <input type="number" id="def-cpvc_pipes" min="0" max="90" step="0.5" value="40" />
+              <span style="font-size:12px;font-weight:700;">%</span>
+            </div>
+          </div>
+          <div class="disc-box">
+            <label for="def-upvc_pipes">uPVC Pipes (%)</label>
+            <div class="disc-input-row">
+              <input type="number" id="def-upvc_pipes" min="0" max="90" step="0.5" value="40" />
+              <span style="font-size:12px;font-weight:700;">%</span>
+            </div>
+          </div>
+          <div class="disc-box">
+            <label for="def-cpvc_fittings">CPVC Fittings (%)</label>
+            <div class="disc-input-row">
+              <input type="number" id="def-cpvc_fittings" min="0" max="90" step="0.5" value="12" />
+              <span style="font-size:12px;font-weight:700;">%</span>
+            </div>
+            <div class="quick-fit-btns">
+              <button type="button" class="fit-qbtn" data-fitcat="cpvc_fittings" data-val="10">10%</button>
+              <button type="button" class="fit-qbtn active" data-fitcat="cpvc_fittings" data-val="12">12%</button>
+              <button type="button" class="fit-qbtn" data-fitcat="cpvc_fittings" data-val="15">15%</button>
+            </div>
+          </div>
+          <div class="disc-box">
+            <label for="def-upvc_fittings">uPVC SCH80 Fit (%)</label>
+            <div class="disc-input-row">
+              <input type="number" id="def-upvc_fittings" min="0" max="90" step="0.5" value="12" />
+              <span style="font-size:12px;font-weight:700;">%</span>
+            </div>
+            <div class="quick-fit-btns">
+              <button type="button" class="fit-qbtn" data-fitcat="upvc_fittings" data-val="10">10%</button>
+              <button type="button" class="fit-qbtn active" data-fitcat="upvc_fittings" data-val="12">12%</button>
+              <button type="button" class="fit-qbtn" data-fitcat="upvc_fittings" data-val="15">15%</button>
+            </div>
+          </div>
+          <div class="disc-box">
+            <label for="def-swr">SWR System (%)</label>
+            <div class="disc-input-row">
+              <input type="number" id="def-swr" min="0" max="90" step="0.5" value="40" />
+              <span style="font-size:12px;font-weight:700;">%</span>
+            </div>
+          </div>
+          <div class="disc-box">
+            <label for="def-tanks_cement">Tanki / Cement (%)</label>
+            <div class="disc-input-row">
+              <input type="number" id="def-tanks_cement" min="0" max="90" step="0.5" value="0" />
+              <span style="font-size:12px;font-weight:700;">%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Items List -->
+      <div id="itemsContainer" class="items-list"></div>
+      <div id="emptyState" class="empty-box" style="display:none;">
+        Koi item nahi mila. Search clear karein ya <strong>+ Naya Item</strong> add karein.
+      </div>
+    </section>
+
+    <!-- TAB 2: KHATA (UDHAR / JAMA) -->
+    <section id="view-khata" class="tab-view">
+      <div class="summary-grid">
+        <div class="sum-card bikri">
+          <div class="lbl">Total Bikri</div>
+          <div class="val" id="khataTotalBikri">₹0</div>
+        </div>
+        <div class="sum-card jama">
+          <div class="lbl">Total Jama</div>
+          <div class="val" id="khataTotalJama">₹0</div>
+        </div>
+        <div class="sum-card udhar">
+          <div class="lbl">Total Udhar</div>
+          <div class="val" id="khataTotalUdhar">₹0</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>+ Fresh Customer Entry (Udhar / Jama)</h2>
+        <form id="khataForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="kName">Customer Name *</label>
+              <input type="text" id="kName" placeholder="e.g., Ramesh Ji" required />
+            </div>
+            <div class="form-group">
+              <label for="kPhone">Mobile No.</label>
+              <input type="tel" id="kPhone" placeholder="9876543210" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="kBillAmt">Bill / Udhar Amount (₹)</label>
+              <input type="number" id="kBillAmt" min="0" step="0.01" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label for="kJamaAmt">Jama Amount (₹)</label>
+              <input type="number" id="kJamaAmt" min="0" step="0.01" placeholder="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="kNote">Note / Saman Detail</label>
+            <input type="text" id="kNote" placeholder="e.g., CPVC fittings + 2 bags ACC cement" />
+          </div>
+          <button type="submit" class="btn-primary">Save Khata Entry</button>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <h2>Customer Khata List</h2>
+        <div id="khataList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ACCOUNT & BACKUP -->
+    <section id="view-account" class="tab-view">
+      <div class="panel-card" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#93c5fd;">
+        <h2>📲 Home Screen par App jaisa Install karein</h2>
+        <p style="font-size:12px;color:#1e3a8a;margin-bottom:10px;line-height:1.45;">
+          <strong>Android (Chrome):</strong> Upar right corner mein <strong>⋮ (3 dots)</strong> par tap karein → <strong>"Add to Home screen"</strong> ya <strong>"Install app"</strong> chunein.<br />
+          <strong>iPhone (Safari):</strong> Neeche <strong>Share</strong> button par tap karein → <strong>"Add to Home Screen"</strong> chunein.
+        </p>
+        <button type="button" class="btn-primary" id="installPwaBtn" style="display:none;background:#059669;">⬇ Install App on Home Screen</button>
+      </div>
+
+      <div class="panel-card">
+        <h2>My Shop Profile (Local Save)</h2>
+        <form id="profileForm">
+          <div class="form-group">
+            <label for="pShopName">Shop Name (Dukaan ka naam)</label>
+            <input type="text" id="pShopName" placeholder="e.g., Shree Ganesh Hardware & Plumbing" />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pOwner">Owner Name</label>
+              <input type="text" id="pOwner" placeholder="Aapka naam" />
+            </div>
+            <div class="form-group">
+              <label for="pPhone">Mobile No.</label>
+              <input type="tel" id="pPhone" placeholder="9876543210" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pAddress">Shop Address</label>
+            <input type="text" id="pAddress" placeholder="Shahpur, Bihar" />
+          </div>
+          <div class="form-group">
+            <label for="pPin">Optional App PIN Lock (4 digits)</label>
+            <input type="password" id="pPin" maxlength="6" placeholder="Leave blank for no lock" />
+          </div>
+          <button type="submit" class="btn-primary">Save Shop Profile</button>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <h2>Data Backup &amp; Reset</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Saara data (Rates, Custom Items, Photos, Customer Khata) aapke phone/browser mein offline save rehta hai.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-success" id="exportBackupBtn">⬇ Export Backup JSON</button>
+          <button type="button" class="btn-danger" id="resetCatalogBtn">↺ Reset Default Catalog</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bill Bar (visible on Calc tab) -->
+  <div class="bill-bar" id="billBar">
+    <div class="bill-bar-inner">
+      <div class="bill-summary">
+        <span id="cartQtyLabel">0 items selected</span>
+        <strong id="cartTotalLabel">₹0</strong>
+      </div>
+      <div class="bill-actions">
+        <button type="button" class="btn-clear-cart" id="clearCartBtn">Clear</button>
+        <button type="button" class="btn-view-bill" id="openBillBtn">Bill Dekhein</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="calc">
+        <span class="ico">🧮</span>
+        <span>Rates / Calc</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="khata">
+        <span class="ico">📒</span>
+        <span>Khata</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="account">
+        <span class="ico">🏪</span>
+        <span>Account</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Bill / Estimate -->
+  <div class="modal-backdrop" id="billModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Customer Bill / Estimate</h3>
+        <button type="button" class="modal-close" data-close="billModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="billDateStamp" style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:8px;"></p>
+        <div id="billItemsList"></div>
+        <div style="margin-top:10px;padding:10px;background:#f8fafc;border-radius:12px;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span>Total MRP</span><strong id="billTotalMrp">₹0</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--success);">
+            <span>Total Less</span><strong id="billTotalLess">-₹0</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;color:var(--primary-dark);border-top:1px solid var(--border);padding-top:6px;">
+            <span>Final Bill</span><span id="billFinalAmt">₹0</span>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:12px;">
+          <div class="form-group">
+            <label for="bCustName">Customer Name</label>
+            <input type="text" id="bCustName" placeholder="Cash Customer" />
+          </div>
+          <div class="form-group">
+            <label for="bCustPhone">Mobile No.</label>
+            <input type="tel" id="bCustPhone" placeholder="9876543210" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bPaidNow">Abhi Jama Kiya (₹)</label>
+          <input type="number" id="bPaidNow" min="0" step="0.01" placeholder="0" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" id="copyBillBtn" style="flex:1;">📋 WhatsApp Copy</button>
+        <button type="button" class="btn-success" id="saveBillToKhataBtn" style="flex:1;">💾 Save to Khata</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Item -->
+  <div class="modal-backdrop" id="addItemModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>+ Naya Item Add Karein</h3>
+        <button type="button" class="modal-close" data-close="addItemModal">✕</button>
+      </div>
+      <form id="addItemForm" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="nName">Item Name *</label>
+            <input type="text" id="nName" placeholder="e.g., CPVC Step Over Bend" required />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nSize">Size</label>
+              <input type="text" id="nSize" placeholder='e.g., 3/4" ya 50kg' />
+            </div>
+            <div class="form-group">
+              <label for="nPart">Part No.</label>
+              <input type="text" id="nPart" placeholder="Optional" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="nCat">Category *</label>
+            <select id="nCat">
+              <option value="cpvc_pipes">CPVC Pipes (40%)</option>
+              <option value="upvc_pipes">uPVC Pipes (40%)</option>
+              <option value="cpvc_fittings">CPVC Fittings (12%)</option>
+              <option value="upvc_fittings">uPVC SCH80 Fittings (12%)</option>
+              <option value="swr">SWR System (40%)</option>
+              <option value="tanks_cement">Tanki &amp; Cement (0%)</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nMrp">MRP / Rate (₹) *</label>
+              <input type="number" id="nMrp" min="1" step="0.01" placeholder="100" required />
+            </div>
+            <div class="form-group">
+              <label for="nLess">Default Less (%)</label>
+              <input type="number" id="nLess" min="0" max="95" step="0.5" value="40" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close="addItemModal" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex:1;">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Rate -->
+  <div class="modal-backdrop" id="editRateModal">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-head">
+        <h3>Rate Change Karein</h3>
+        <button type="button" class="modal-close" data-close="editRateModal">✕</button>
+      </div>
+      <form id="editRateForm">
+        <div class="modal-body">
+          <p id="editRateLabel" style="font-size:13px;font-weight:800;color:var(--primary-dark);margin-bottom:10px;"></p>
+          <div class="form-group">
+            <label for="editRateInput">Naya MRP / Rate (₹) *</label>
+            <input type="number" id="editRateInput" min="1" step="0.01" required />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close="editRateModal" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex:1;">Update Rate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // --- Storage Keys ---
+      const KEYS = {
+        discounts: "ashirvad_v3_discounts",
+        custom: "ashirvad_v3_custom_items",
+        hidden: "ashirvad_v3_hidden_items",
+        photos: "ashirvad_v3_photos",
+        lessOverride: "ashirvad_v3_less_override",
+        priceOverride: "ashirvad_v3_price_override",
+        priceUpdated: "ashirvad_v3_price_updated",
+        khata: "ashirvad_v3_khata",
+        profile: "ashirvad_v3_profile"
+      };
+
+      const CATEGORIES = [
+        { id: "all", label: "All" },
+        { id: "cpvc_pipes", label: "CPVC Pipes" },
+        { id: "upvc_pipes", label: "uPVC Pipes" },
+        { id: "cpvc_fittings", label: "CPVC Fittings" },
+        { id: "upvc_fittings", label: "uPVC SCH80 Fit" },
+        { id: "swr", label: "SWR System" },
+        { id: "tanks_cement", label: "Tanki & Cement" }
+      ];
+
+      // --- 65+ Ashirvad Building Price List (w.e.f. 1st Apr 2026) + Tanki & Cement ---
+      const DEFAULT_ITEMS = [
+        // CPVC Pipes SDR 11 & 13.5 (3 mtr)
+        { id: "cp1", cat: "cpvc_pipes", part: "70000247", name: "CPVC Pipe SDR 11 (3 mtr)", size: '1/2" (15mm)', mrp: 383, icon: "pipe" },
+        { id: "cp2", cat: "cpvc_pipes", part: "70000248", name: "CPVC Pipe SDR 11 (3 mtr)", size: '3/4" (20mm)', mrp: 529, icon: "pipe" },
+        { id: "cp3", cat: "cpvc_pipes", part: "70000249", name: "CPVC Pipe SDR 11 (3 mtr)", size: '1" (25mm)', mrp: 819, icon: "pipe" },
+        { id: "cp4", cat: "cpvc_pipes", part: "70000250", name: "CPVC Pipe SDR 11 (3 mtr)", size: '1-1/4" (32mm)', mrp: 1360, icon: "pipe" },
+        { id: "cp5", cat: "cpvc_pipes", part: "70000251", name: "CPVC Pipe SDR 11 (3 mtr)", size: '1-1/2" (40mm)', mrp: 1888, icon: "pipe" },
+        { id: "cp6", cat: "cpvc_pipes", part: "70000252", name: "CPVC Pipe SDR 11 (3 mtr)", size: '2" (50mm)', mrp: 3187, icon: "pipe" },
+        { id: "cp7", cat: "cpvc_pipes", part: "70000235", name: "CPVC Pipe SDR 13.5 (3 mtr)", size: '1/2" (15mm)', mrp: 335, icon: "pipe" },
+        { id: "cp8", cat: "cpvc_pipes", part: "70000236", name: "CPVC Pipe SDR 13.5 (3 mtr)", size: '3/4" (20mm)', mrp: 491, icon: "pipe" },
+        { id: "cp9", cat: "cpvc_pipes", part: "70000237", name: "CPVC Pipe SDR 13.5 (3 mtr)", size: '1" (25mm)', mrp: 704, icon: "pipe" },
+
+        // uPVC Pipes SCH 40 & SCH 80 (3 mtr)
+        { id: "up1", cat: "upvc_pipes", part: "70008278", name: "uPVC Pipe SCH 40 (3 mtr)", size: '1/2" (15mm)', mrp: 278, icon: "pipe" },
+        { id: "up2", cat: "upvc_pipes", part: "70008279", name: "uPVC Pipe SCH 40 (3 mtr)", size: '3/4" (20mm)', mrp: 349, icon: "pipe" },
+        { id: "up3", cat: "upvc_pipes", part: "70008280", name: "uPVC Pipe SCH 40 (3 mtr)", size: '1" (25mm)', mrp: 521, icon: "pipe" },
+        { id: "up4", cat: "upvc_pipes", part: "70008281", name: "uPVC Pipe SCH 40 (3 mtr)", size: '1-1/4" (32mm)', mrp: 743, icon: "pipe" },
+        { id: "up5", cat: "upvc_pipes", part: "70008290", name: "uPVC Pipe SCH 80 (3 mtr)", size: '1/2" (15mm)', mrp: 356, icon: "pipe" },
+        { id: "up6", cat: "upvc_pipes", part: "70008291", name: "uPVC Pipe SCH 80 (3 mtr)", size: '3/4" (20mm)', mrp: 446, icon: "pipe" },
+        { id: "up7", cat: "upvc_pipes", part: "70008292", name: "uPVC Pipe SCH 80 (3 mtr)", size: '1" (25mm)', mrp: 679, icon: "pipe" },
+        { id: "up8", cat: "upvc_pipes", part: "70008293", name: "uPVC Pipe SCH 80 (3 mtr)", size: '1-1/4" (32mm)', mrp: 949, icon: "pipe" },
+        { id: "up9", cat: "upvc_pipes", part: "70008295", name: "uPVC Pipe SCH 80 (3 mtr)", size: '2" (50mm)', mrp: 1601, icon: "pipe" },
+
+        // CPVC Fittings (Default 12%)
+        { id: "cf1", cat: "cpvc_fittings", part: "70000537", name: "CPVC Elbow 90°", size: '1/2"', mrp: 28, icon: "elbow90" },
+        { id: "cf2", cat: "cpvc_fittings", part: "70000538", name: "CPVC Elbow 90°", size: '3/4"', mrp: 30, icon: "elbow90" },
+        { id: "cf3", cat: "cpvc_fittings", part: "70000539", name: "CPVC Elbow 90°", size: '1"', mrp: 62, icon: "elbow90" },
+        { id: "cf4", cat: "cpvc_fittings", part: "70000540", name: "CPVC Elbow 90°", size: '1-1/4"', mrp: 139, icon: "elbow90" },
+        { id: "cf5", cat: "cpvc_fittings", part: "70000561", name: "CPVC Elbow 45°", size: '3/4"', mrp: 47, icon: "elbow45" },
+        { id: "cf6", cat: "cpvc_fittings", part: "70000577", name: "CPVC Tee", size: '1/2"', mrp: 40, icon: "tee" },
+        { id: "cf7", cat: "cpvc_fittings", part: "70000578", name: "CPVC Tee", size: '3/4"', mrp: 53, icon: "tee" },
+        { id: "cf8", cat: "cpvc_fittings", part: "70000579", name: "CPVC Tee", size: '1"', mrp: 79, icon: "tee" },
+        { id: "cf9", cat: "cpvc_fittings", part: "70000421", name: "CPVC Coupler", size: '1/2"', mrp: 23, icon: "coupler" },
+        { id: "cf10", cat: "cpvc_fittings", part: "70000422", name: "CPVC Coupler", size: '3/4"', mrp: 27, icon: "coupler" },
+        { id: "cf11", cat: "cpvc_fittings", part: "70000423", name: "CPVC Coupler", size: '1"', mrp: 44, icon: "coupler" },
+        { id: "cf12", cat: "cpvc_fittings", part: "70000368", name: "CPVC Tank Nipple", size: '3/4"', mrp: 107, icon: "nipple" },
+        { id: "cf13", cat: "cpvc_fittings", part: "70000369", name: "CPVC Tank Nipple", size: '1"', mrp: 161, icon: "nipple" },
+        { id: "cf14", cat: "cpvc_fittings", part: "70000567", name: "CPVC Union", size: '3/4"', mrp: 144, icon: "union" },
+        { id: "cf15", cat: "cpvc_fittings", part: "70000449", name: "CPVC Ball Valve", size: '3/4"', mrp: 290, icon: "valve" },
+        { id: "cf16", cat: "cpvc_fittings", part: "70000450", name: "CPVC Ball Valve", size: '1"', mrp: 538, icon: "valve" },
+        { id: "cf17", cat: "cpvc_fittings", part: "70000587", name: "CPVC Brass Elbow 90°", size: '3/4" x 1/2"', mrp: 124, icon: "brass_elbow" },
+        { id: "cf18", cat: "cpvc_fittings", part: "70000531", name: "CPVC Brass Tee", size: '3/4" x 1/2"', mrp: 153, icon: "brass_tee" },
+        { id: "cf19", cat: "cpvc_fittings", part: "70000506", name: "CPVC MABT (Brass)", size: '3/4"', mrp: 354, icon: "brass_adapter" },
+        { id: "cf20", cat: "cpvc_fittings", part: "70000493", name: "CPVC FABT (Brass)", size: '3/4"', mrp: 355, icon: "brass_adapter" },
+        { id: "cf21", cat: "cpvc_fittings", part: "70002466", name: "CPVC Solvent Cement (Yellow)", size: "118ml Tin", mrp: 288, icon: "solvent" },
+
+        // uPVC SCH80 Fittings (Default 12%)
+        { id: "uf1", cat: "upvc_fittings", part: "70000898", name: "uPVC SCH80 Elbow 90°", size: '1/2"', mrp: 19, icon: "elbow90" },
+        { id: "uf2", cat: "upvc_fittings", part: "70000899", name: "uPVC SCH80 Elbow 90°", size: '3/4"', mrp: 21, icon: "elbow90" },
+        { id: "uf3", cat: "upvc_fittings", part: "70000900", name: "uPVC SCH80 Elbow 90°", size: '1"', mrp: 41, icon: "elbow90" },
+        { id: "uf4", cat: "upvc_fittings", part: "70000942", name: "uPVC SCH80 Tee", size: '1/2"', mrp: 20, icon: "tee" },
+        { id: "uf5", cat: "upvc_fittings", part: "70000943", name: "uPVC SCH80 Tee", size: '3/4"', mrp: 31, icon: "tee" },
+        { id: "uf6", cat: "upvc_fittings", part: "70000944", name: "uPVC SCH80 Tee", size: '1"', mrp: 71, icon: "tee" },
+        { id: "uf7", cat: "upvc_fittings", part: "70000787", name: "uPVC SCH80 Coupler", size: '1/2"', mrp: 10, icon: "coupler" },
+        { id: "uf8", cat: "upvc_fittings", part: "70000788", name: "uPVC SCH80 Coupler", size: '3/4"', mrp: 19, icon: "coupler" },
+        { id: "uf9", cat: "upvc_fittings", part: "70000789", name: "uPVC SCH80 Coupler", size: '1"', mrp: 26, icon: "coupler" },
+        { id: "uf10", cat: "upvc_fittings", part: "70000815", name: "uPVC SCH80 Ball Valve", size: '3/4"', mrp: 229, icon: "valve" },
+        { id: "uf11", cat: "upvc_fittings", part: "70000952", name: "uPVC SCH80 Brass Elbow", size: '3/4" x 1/2"', mrp: 173, icon: "brass_elbow" },
+        { id: "uf12", cat: "upvc_fittings", part: "70000929", name: "uPVC SCH80 Union", size: '3/4"', mrp: 66, icon: "union" },
+
+        // SWR System (Default 40%)
+        { id: "sw1", cat: "swr", part: "70002032", name: "SWR Pipe Type A Pushfit (3 mtr)", size: '75mm (2.5")', mrp: 678, icon: "pipe" },
+        { id: "sw2", cat: "swr", part: "70002034", name: "SWR Pipe Type A Pushfit (3 mtr)", size: '110mm (4")', mrp: 1178, icon: "pipe" },
+        { id: "sw3", cat: "swr", part: "70002038", name: "SWR Pipe Type B Pushfit (3 mtr)", size: '110mm (4")', mrp: 1831, icon: "pipe" },
+        { id: "sw4", cat: "swr", part: "70001138", name: "SWR Pushfit Plain Bend", size: "75mm", mrp: 126, icon: "elbow90" },
+        { id: "sw5", cat: "swr", part: "70001140", name: "SWR Pushfit Plain Bend", size: "110mm", mrp: 244, icon: "elbow90" },
+        { id: "sw6", cat: "swr", part: "70001145", name: "SWR Pushfit Door Bend", size: "110mm", mrp: 293, icon: "elbow90" },
+        { id: "sw7", cat: "swr", part: "70001163", name: "SWR Pushfit Single Tee", size: "110mm", mrp: 319, icon: "tee" },
+        { id: "sw8", cat: "swr", part: "70001135", name: "SWR Pushfit Coupler", size: "110mm", mrp: 163, icon: "coupler" },
+        { id: "sw9", cat: "swr", part: "70001264", name: "SWR 'P' Trap (Short)", size: '110mm (4")', mrp: 519, icon: "trap" },
+        { id: "sw10", cat: "swr", part: "70001251", name: "SWR Nahani Trap (3\" ht)", size: '110mm (4")', mrp: 394, icon: "trap" },
+        { id: "sw11", cat: "swr", part: "70001114", name: "SWR Vent Cowl", size: "110mm", mrp: 65, icon: "cowl" },
+        { id: "sw12", cat: "swr", part: "70001124", name: "SWR Door Cap", size: "110mm", mrp: 76, icon: "cap" },
+
+        // Tanki & Cement (Default 0%, editable daily rates)
+        { id: "tc1", cat: "tanks_cement", part: "TANK-ASH-500", name: "Ashirvad Water Tank (3-Layer Pure)", size: "500 Litre", mrp: 4900, icon: "tank" },
+        { id: "tc2", cat: "tanks_cement", part: "TANK-ASH-1000", name: "Ashirvad Water Tank (3-Layer Pure)", size: "1000 Litre", mrp: 8900, icon: "tank" },
+        { id: "tc3", cat: "tanks_cement", part: "TANK-SIN-1000", name: "Sintex Water Tank", size: "1000 Litre", mrp: 12300, icon: "tank_dark" },
+        { id: "tc4", cat: "tanks_cement", part: "CEM-ULT-50", name: "UltraTech Cement Bag", size: "50 kg", mrp: 385, icon: "cement_gold" },
+        { id: "tc5", cat: "tanks_cement", part: "CEM-ACC-50", name: "ACC Concrete+ Cement Bag", size: "50 kg", mrp: 360, icon: "cement" },
+        { id: "tc6", cat: "tanks_cement", part: "CEM-AMB-50", name: "Ambuja Cement Bag", size: "50 kg", mrp: 375, icon: "cement" },
+        { id: "tc7", cat: "tanks_cement", part: "CEM-NUV-50", name: "Nuvoco Concreto Cement Bag", size: "50 kg", mrp: 360, icon: "cement_orange" }
+      ];
+
+      // --- State ---
+      let discounts = {
+        cpvc_pipes: 40,
+        upvc_pipes: 40,
+        cpvc_fittings: 12,
+        upvc_fittings: 12,
+        swr: 40,
+        tanks_cement: 0
+      };
+      let customItems = [];
+      let hiddenItems = [];
+      let itemPhotos = {};
+      let lessOverride = {};
+      let priceOverride = {};
+      let priceUpdated = {};
+      let khataEntries = [];
+      let profile = { shopName: "Ashirvad Shop Calculator", owner: "", phone: "", address: "", pin: "" };
+      let currentCategory = "all";
+      let cartQty = {};
+      let editRateId = null;
+      let photoTargetId = null;
+      let toastTimer = null;
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          showToast("Storage full! Photo/data kam karein.");
+        }
+      }
+
+      function loadAllState() {
+        discounts = Object.assign({}, discounts, loadJSON(KEYS.discounts, {}));
+        customItems = loadJSON(KEYS.custom, []);
+        hiddenItems = loadJSON(KEYS.hidden, []);
+        itemPhotos = loadJSON(KEYS.photos, {});
+        lessOverride = loadJSON(KEYS.lessOverride, {});
+        priceOverride = loadJSON(KEYS.priceOverride, {});
+        priceUpdated = loadJSON(KEYS.priceUpdated, {});
+        khataEntries = loadJSON(KEYS.khata, []);
+        profile = Object.assign({}, profile, loadJSON(KEYS.profile, {}));
+      }
+
+      function getAllItems() {
+        return customItems.concat(DEFAULT_ITEMS)
+          .filter(function (item) {
+            return hiddenItems.indexOf(item.id) === -1;
+          })
+          .map(function (item) {
+            const mrp = priceOverride[item.id] !== undefined ? Number(priceOverride[item.id]) : Number(item.mrp);
+            return Object.assign({}, item, { mrp: mrp });
+          });
+      }
+
+      function getAllItems() {
+        return customItems.concat(DEFAULT_ITEMS).map(function (item) {
+          const mrp = priceOverride[item.id] !== undefined ? Number(priceOverride[item.id]) : Number(item.mrp);
+          return Object.assign({}, item, { mrp: mrp });
+        });
+      }
+
+      function getEffectiveLess(item) {
+        if (lessOverride[item.id] !== undefined) return Number(lessOverride[item.id]);
+        if (item.defaultLess !== undefined) return Number(item.defaultLess);
+        return Number(discounts[item.cat] !== undefined ? discounts[item.cat] : 0);
+      }
+
+      function formatINR(num) {
+        const n = Number(num) || 0;
+        return "₹" + n.toLocaleString("en-IN", {
+          minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function getNowIST() {
+        const d = new Date();
+        return d.toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2200);
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getCatMeta(cat) {
+        switch (cat) {
+          case "cpvc_pipes": return { label: "CPVC Pipe", tag: "tag-cpvc", bg: "bg-cpvc" };
+          case "upvc_pipes": return { label: "uPVC Pipe", tag: "tag-upvc", bg: "bg-upvc" };
+          case "cpvc_fittings": return { label: "CPVC Fitting", tag: "tag-cpvc", bg: "bg-cpvc" };
+          case "upvc_fittings": return { label: "uPVC SCH80", tag: "tag-upvc", bg: "bg-upvc" };
+          case "swr": return { label: "SWR", tag: "tag-swr", bg: "bg-swr" };
+          case "tanks_cement": return { label: "Tank / Cement", tag: "tag-tank", bg: "bg-tank" };
+          default: return { label: "Item", tag: "tag-upvc", bg: "bg-upvc" };
+        }
+      }
+
+      // --- Inline PDF-Matched SVG Product Illustrations ---
+      function buildSVG(item) {
+        const isCPVC = item.cat === "cpvc_pipes" || item.cat === "cpvc_fittings";
+        const isSWR = item.cat === "swr";
+        const body = isSWR ? "#94a3b8" : isCPVC ? "#f5ebd6" : "#f1f5f9";
+        const mid = isSWR ? "#64748b" : isCPVC ? "#e5d2aa" : "#cbd5e1";
+        const stroke = isSWR ? "#334155" : isCPVC ? "#85582f" : "#475569";
+        const stripe = isSWR ? "#facc15" : isCPVC ? "#dc2626" : "#0284c7";
+        const icon = item.icon || "coupler";
+        let g = "";
+
+        if (icon === "pipe") {
+          g = `<rect x="6" y="21" width="52" height="22" rx="3" fill="${body}" stroke="${stroke}" stroke-width="2"/>
+               <rect x="6" y="30" width="52" height="4" fill="${stripe}"/>
+               <ellipse cx="10" cy="32" rx="4" ry="11" fill="${mid}" stroke="${stroke}" stroke-width="2"/>
+               ${isSWR ? `<rect x="49" y="19" width="9" height="26" rx="2" fill="${mid}" stroke="${stroke}" stroke-width="2"/><rect x="52" y="21" width="3" height="22" fill="#facc15"/>` : ""}`;
+        } else if (icon === "elbow90" || icon === "brass_elbow") {
+          g = `<path d="M18 14 H34 V28 C34 30 36 32 38 32 H50 V48 H31 C21 48 18 41 18 31 Z" fill="${body}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+               <rect x="15" y="10" width="22" height="7" rx="2" fill="${mid}" stroke="${stroke}" stroke-width="2"/>
+               <rect x="47" y="29" width="7" height="22" rx="2" fill="${mid}" stroke="${stroke}" stroke-width="2"/>
+               ${isSWR ? `<line x1="17" y1="13.5" x2="35" y2="13.5" stroke="#facc15" stroke-width="2.6"/>` : ""}
+               ${icon === "brass_elbow" ? `<circle cx="44" cy="40" r="5.5" fill="#c29b38" stroke="#785814" stroke-width="1.5"/><circle cx="44" cy="40" r="2.5" fill="#5c430d"/>` : ""}`;
+        } else if (icon === "elbow45") {
+          g = `<path d="M12 42 L26 28 V14 H42 V34 L24 52 Z" fill="${body}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+               <rect x="23" y="10" width="22" height="6.5" rx="2" fill="${mid}" stroke="${stroke}" stroke-width="2"/>`;
+        } else if (icon === "tee" || icon === "brass_tee") {
+          g = `<path d="M10 20 H54 V36 H40 V51 H24 V36 H10 Z" fill="${body}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+               <rect x="6" y="18" width="6.5" height="20" rx="2" fill="${mid}" stroke="${stroke}" stroke-width="2"/>
+               <rect x="51.5" y="18" width="6.5" height="20" rx="2" fill="${mid}" stroke="${stroke}" stroke-width="2"/>
+               <rect x="22" y="49" width="20" height="6.5" rx="2" fill="${mid}" stroke="${stroke}" stroke-width="2"/>
+               ${isSWR ? `<line x1="9" y1="20" x2="9" y2="36" stroke="#facc15" stroke-width="2.4"/>` : ""}
+               ${icon === "brass_tee" ? `<circle cx="32" cy="43" r="5.5" fill="#c29b38" stroke="#785814" stroke-width="1.5"/><circle cx="32" cy="43" r="2.5" fill="#5c430d"/>` : ""}`;
+        } else if (icon === "valve") {
+          g = `<rect x="8" y="29" width="48" height="17" rx="3" fill="${body}" stroke="${stroke}" stroke-width="2.2"/>
+               <circle cx="32" cy="37.5" r="10" fill="${mid}" stroke="${stroke}" stroke-width="2"/>
+               <rect x="28" y="19" width="8" height="9" fill="${stroke}"/>
+               <rect x="16" y="12" width="32" height="8" rx="4" fill="${isCPVC ? "#dc2626" : "#0284c7"}" stroke="#0f172a" stroke-width="1.5"/>`;
+        } else if (icon === "union") {
+          g = `<rect x="8" y="22" width="48" height="20" rx="2" fill="${body}" stroke="${stroke}" stroke-width="2"/>
+               <rect x="24" y="14" width="16" height="36" rx="3" fill="${mid}" stroke="${stroke}" stroke-width="2.2"/>`;
+        } else if (icon === "nipple") {
+          g = `<rect x="10" y="23" width="44" height="18" rx="2" fill="${body}" stroke="${stroke}" stroke-width="2"/>
+               <rect x="27" y="14" width="10" height="36" rx="2" fill="${mid}" stroke="${stroke}" stroke-width="2.2"/>`;
+        } else if (icon === "brass_adapter") {
+          g = `<rect x="10" y="20" width="24" height="24" rx="2" fill="${body}" stroke="${stroke}" stroke-width="2"/>
+               <rect x="34" y="22" width="20" height="20" rx="2" fill="#c29b38" stroke="#785814" stroke-width="2"/>`;
+        } else if (icon === "solvent") {
+          g = `<rect x="16" y="16" width="32" height="38" rx="3" fill="#fef08a" stroke="#a16207" stroke-width="2.2"/>
+               <rect x="16" y="27" width="32" height="16" fill="#ea580c"/>
+               <rect x="21" y="10" width="22" height="6" rx="2" fill="#475569"/>`;
+        } else if (icon === "trap") {
+          g = `<path d="M16 14 V38 C16 49 34 49 34 38 V32 H51 V44 H42" fill="none" stroke="${stroke}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+               <path d="M16 14 V38 C16 49 34 49 34 38 V32 H51 V44 H42" fill="none" stroke="${body}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+               <line x1="10" y1="13" x2="24" y2="13" stroke="#facc15" stroke-width="2.5"/>`;
+        } else if (icon === "tank" || icon === "tank_dark") {
+          const isDark = icon === "tank_dark";
+          g = `<rect x="23" y="8" width="18" height="5" rx="2" fill="${isDark ? "#1e293b" : "#f8fafc"}" stroke="#334155" stroke-width="2"/>
+               <path d="M16 17 Q16 13 22 13 H42 Q48 13 48 17 V53 Q48 56 43 56 H21 Q16 56 16 53 Z" fill="${isDark ? "#1e293b" : "#f8fafc"}" stroke="#334155" stroke-width="2"/>
+               <rect x="16" y="20" width="32" height="3.5" fill="${isDark ? "#eab308" : "#0284c7"}"/>
+               <rect x="16" y="45" width="32" height="3.5" fill="${isDark ? "#eab308" : "#0284c7"}"/>
+               <rect x="22" y="30" width="20" height="7" rx="1.5" fill="${isDark ? "#facc15" : "#dc2626"}"/>`;
+        } else if (icon === "cement" || icon === "cement_gold" || icon === "cement_orange") {
+          const bg = icon === "cement_gold" ? "#fef3c7" : icon === "cement_orange" ? "#ffedd5" : "#e2e8f0";
+          const band = icon === "cement_gold" ? "#d97706" : icon === "cement_orange" ? "#ea580c" : "#dc2626";
+          g = `<path d="M16 12 Q32 15 48 12 L50 52 Q32 49 14 52 Z" fill="${bg}" stroke="#475569" stroke-width="2.2" stroke-linejoin="round"/>
+               <rect x="17" y="25" width="30" height="12" rx="1.5" fill="${band}"/>`;
+        } else if (icon === "cap" || icon === "cowl") {
+          g = `<rect x="16" y="22" width="32" height="24" rx="6" fill="${body}" stroke="${stroke}" stroke-width="2.2"/>
+               <line x1="16" y1="32" x2="48" y2="32" stroke="${stripe}" stroke-width="3"/>`;
+        } else {
+          g = `<rect x="11" y="19" width="42" height="26" rx="4" fill="${body}" stroke="${stroke}" stroke-width="2.2"/>
+               <rect x="29" y="19" width="6" height="26" fill="${mid}" stroke="${stroke}" stroke-width="1.8"/>
+               ${isSWR ? `<line x1="15" y1="21" x2="15" y2="43" stroke="#facc15" stroke-width="2.5"/><line x1="49" y1="21" x2="49" y2="43" stroke="#facc15" stroke-width="2.5"/>` : ""}`;
+        }
+        return `<svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">${g}</svg>`;
+      }
+
+      // --- Render Categories ---
+      function renderCategoryBar() {
+        const bar = document.getElementById("categoryBar");
+        bar.innerHTML = CATEGORIES.map(function (c) {
+          const active = c.id === currentCategory ? "active" : "";
+          return `<button type="button" class="cat-pill ${active}" data-cat="${c.id}">${c.label}</button>`;
+        }).join("");
+      }
+
+      function syncDiscountInputs() {
+        Object.keys(discounts).forEach(function (k) {
+          const el = document.getElementById("def-" + k);
+          if (el) el.value = discounts[k];
+        });
+        document.querySelectorAll(".fit-qbtn").forEach(function (btn) {
+          const cat = btn.dataset.fitcat;
+          const val = Number(btn.dataset.val);
+          btn.classList.toggle("active", Number(discounts[cat]) === val);
+        });
+      }
+
+      // --- Render Item Cards ---
+      function renderItems() {
+        const container = document.getElementById("itemsContainer");
+        const emptyState = document.getElementById("emptyState");
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        document.getElementById("clearSearchBtn").style.display = q ? "flex" : "none";
+
+        const all = getAllItems();
+        const filtered = all.filter(function (item) {
+          const matchCat = currentCategory === "all" || item.cat === currentCategory;
+          const matchQ = !q ||
+            item.name.toLowerCase().includes(q) ||
+            (item.size && item.size.toLowerCase().includes(q)) ||
+            (item.part && item.part.toLowerCase().includes(q));
+          return matchCat && matchQ;
+        });
+
+        document.getElementById("showingBadge").textContent = "Showing " + filtered.length + " items";
+
+        if (filtered.length === 0) {
+          container.innerHTML = "";
+          emptyState.style.display = "block";
+          return;
+        }
+
+        emptyState.style.display = "none";
+        container.innerHTML = filtered.map(function (item) {
+          const meta = getCatMeta(item.cat);
+          const lessPct = getEffectiveLess(item);
+          const lessAmt = (item.mrp * lessPct) / 100;
+          const finalRate = item.mrp - lessAmt;
+          const qty = cartQty[item.id] || 0;
+          const media = itemPhotos[item.id]
+            ? `<img src="${itemPhotos[item.id]}" alt="${esc(item.name)}" />`
+            : buildSVG(item);
+          const updatedTxt = priceUpdated[item.id] ? `<div class="rate-updated">${esc(priceUpdated[item.id])}</div>` : "";
+
+          return `
+            <div class="item-card ${qty > 0 ? "in-cart" : ""}" id="card-${esc(item.id)}">
+              <div class="card-top">
+                <div class="item-thumb ${meta.bg}" data-action="photo" data-id="${esc(item.id)}" title="Photo upload / change karein">
+                  ${media}
+                  <span class="cam-badge">📷</span>
+                </div>
+                <div class="item-info">
+                  <span class="cat-tag ${meta.tag}">${meta.label}</span>
+                  <button type="button" class="btn-del-custom" data-action="del-item" data-id="${esc(item.id)}" title="Item remove karein">✕</button>
+                  <div class="item-name">${esc(item.name)}</div>
+                  <div class="item-meta">
+                    ${item.size ? `<span class="item-size">${esc(item.size)}</span>` : ""}
+                    ${item.part ? ` • #${esc(item.part)}` : ""}
+                  </div>
+                </div>
+                <div class="mrp-col">
+                  <div class="mrp-label">MRP</div>
+                  <div class="mrp-val" id="mrp-${esc(item.id)}">${formatINR(item.mrp)}</div>
+                  <button type="button" class="btn-edit-rate" data-action="edit-rate" data-id="${esc(item.id)}">Edit Rate</button>
+                  ${updatedTxt}
+                </div>
+              </div>
+              <div class="card-bottom">
+                <div class="less-control">
+                  <span>Less</span>
+                  <input type="number" min="0" max="95" step="0.5" value="${lessPct}" data-action="less" data-id="${esc(item.id)}" />
+                  <span>%</span>
+                </div>
+                <div class="calc-prices">
+                  <div class="less-amt">-${formatINR(lessAmt)}</div>
+                  <div class="final-rate" id="final-${esc(item.id)}">${formatINR(finalRate)}</div>
+                </div>
+                <div class="qty-stepper">
+                  <button type="button" data-action="minus" data-id="${esc(item.id)}">−</button>
+                  <span id="qty-${esc(item.id)}">${qty}</span>
+                  <button type="button" class="plus" data-action="plus" data-id="${esc(item.id)}">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // --- Cart Calculations ---
+      function getCartSummary() {
+        const all = getAllItems();
+        let totalQty = 0, totalMrp = 0, totalLess = 0, finalTotal = 0;
+        const lines = [];
+        all.forEach(function (item) {
+          const qty = cartQty[item.id] || 0;
+          if (qty > 0) {
+            const lessPct = getEffectiveLess(item);
+            const lessUnit = (item.mrp * lessPct) / 100;
+            const rateUnit = item.mrp - lessUnit;
+            totalQty += qty;
+            totalMrp += item.mrp * qty;
+            totalLess += lessUnit * qty;
+            finalTotal += rateUnit * qty;
+            lines.push({ item: item, qty: qty, lessPct: lessPct, rateUnit: rateUnit, lineTotal: rateUnit * qty });
+          }
+        });
+        return { totalQty: totalQty, totalMrp: totalMrp, totalLess: totalLess, finalTotal: finalTotal, lines: lines };
+      }
+
+      function updateCartBar() {
+        const sum = getCartSummary();
+        document.getElementById("cartQtyLabel").textContent = sum.totalQty + " items selected";
+        document.getElementById("cartTotalLabel").textContent = formatINR(sum.finalTotal);
+      }
+
+      // --- Modals ---
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      function openBillModal() {
+        const sum = getCartSummary();
+        document.getElementById("billDateStamp").textContent = "Date & Time: " + getNowIST();
+        const list = document.getElementById("billItemsList");
+        if (sum.lines.length === 0) {
+          list.innerHTML = `<div class="empty-box">Bill mein koi item nahi hai. Pehle (+) daba kar quantity chunein.</div>`;
+        } else {
+          list.innerHTML = sum.lines.map(function (l, i) {
+            return `
+              <div class="bill-line">
+                <div>
+                  <strong>${i + 1}. ${esc(l.item.name)}</strong> ${l.item.size ? "(" + esc(l.item.size) + ")" : ""}
+                  <div style="font-size:11px;color:var(--muted);">MRP ${formatINR(l.item.mrp)} • Less ${l.lessPct}% • ${formatINR(l.rateUnit)} × ${l.qty}</div>
+                </div>
+                <strong>${formatINR(l.lineTotal)}</strong>
+              </div>
+            `;
+          }).join("");
+        }
+        document.getElementById("billTotalMrp").textContent = formatINR(sum.totalMrp);
+        document.getElementById("billTotalLess").textContent = "-" + formatINR(sum.totalLess);
+        document.getElementById("billFinalAmt").textContent = formatINR(sum.finalTotal);
+        document.getElementById("bPaidNow").value = sum.finalTotal > 0 ? Math.round(sum.finalTotal) : "";
+        openModal("billModal");
+      }
+
+      function copyToClipboard(text, msg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg || "Copied!");
+        } catch (e) {
+          showToast("Copy failed");
+        }
+        document.body.removeChild(ta);
+      }
+
+      // --- Khata Rendering ---
+      function renderKhata() {
+        let totalBikri = 0, totalJama = 0, totalUdhar = 0;
+        khataEntries.forEach(function (k) {
+          const b = Number(k.billAmt) || 0;
+          const j = Number(k.jamaAmt) || 0;
+          totalBikri += b;
+          totalJama += j;
+          totalUdhar += Math.max(0, b - j);
+        });
+        document.getElementById("khataTotalBikri").textContent = formatINR(totalBikri);
+        document.getElementById("khataTotalJama").textContent = formatINR(totalJama);
+        document.getElementById("khataTotalUdhar").textContent = formatINR(totalUdhar);
+
+        const list = document.getElementById("khataList");
+        if (khataEntries.length === 0) {
+          list.innerHTML = `<div class="empty-box">Abhi koi customer entry nahi hai. Upar form se add karein ya Bill modal se save karein.</div>`;
+          return;
+        }
+        list.innerHTML = khataEntries.map(function (k) {
+          const due = Math.max(0, (Number(k.billAmt) || 0) - (Number(k.jamaAmt) || 0));
+          const isDue = due > 0;
+          return `
+            <div class="khata-card">
+              <div class="khata-head">
+                <div>
+                  <div class="khata-name">${esc(k.name)}</div>
+                  <div class="khata-sub">${esc(k.date)}${k.phone ? " • " + esc(k.phone) : ""}</div>
+                  ${k.note ? `<div class="khata-sub" style="color:#334155;font-weight:600;">${esc(k.note)}</div>` : ""}
+                </div>
+                <span class="khata-due ${isDue ? "due-red" : "due-green"}">${isDue ? "Udhar " + formatINR(due) : "Jama OK"}</span>
+              </div>
+              <div class="khata-foot">
+                <span>Bill: <strong>${formatINR(k.billAmt)}</strong> • Jama: <strong>${formatINR(k.jamaAmt)}</strong></span>
+                <div style="display:flex;gap:5px;">
+                  ${isDue ? `<button type="button" class="mini-btn mini-wa" data-kact="remind" data-id="${esc(k.id)}">WhatsApp</button>` : ""}
+                  ${isDue ? `<button type="button" class="mini-btn mini-paid" data-kact="paid" data-id="${esc(k.id)}">Mark Paid</button>` : ""}
+                  <button type="button" class="mini-btn mini-del" data-kact="del" data-id="${esc(k.id)}">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // --- Photo Compression ---
+      function compressPhoto(file, cb) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            const max = 280;
+            let w = img.width, h = img.height;
+            if (w > h && w > max) { h = Math.round((h * max) / w); w = max; }
+            else if (h > max) { w = Math.round((w * max) / h); h = max; }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            cb(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // --- Tab Switching ---
+      function switchTab(tab) {
+        document.querySelectorAll(".tab-view").forEach(function (v) { v.classList.remove("active"); });
+        document.getElementById("view-" + tab).classList.add("active");
+        document.querySelectorAll(".nav-btn").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.tab === tab);
+        });
+        document.getElementById("billBar").style.display = tab === "calc" ? "block" : "none";
+        if (tab === "khata") renderKhata();
+      }
+
+      // --- Event Listeners ---
+      document.getElementById("categoryBar").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        currentCategory = btn.dataset.cat;
+        renderCategoryBar();
+        renderItems();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", renderItems);
+      document.getElementById("clearSearchBtn").addEventListener("click", function () {
+        document.getElementById("searchInput").value = "";
+        renderItems();
+      });
+
+      document.querySelectorAll(".discount-panel input[type='number']").forEach(function (inp) {
+        inp.addEventListener("change", function () {
+          const cat = inp.id.replace("def-", "");
+          const val = Math.max(0, Math.min(90, parseFloat(inp.value) || 0));
+          discounts[cat] = val;
+          saveJSON(KEYS.discounts, discounts);
+          getAllItems().forEach(function (item) {
+            if (item.cat === cat && !item.isCustom) delete lessOverride[item.id];
+          });
+          saveJSON(KEYS.lessOverride, lessOverride);
+          syncDiscountInputs();
+          renderItems();
+          updateCartBar();
+          showToast("Default discount updated: " + val + "%");
+        });
+      });
+
+      document.querySelectorAll(".fit-qbtn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const cat = btn.dataset.fitcat;
+          const val = Number(btn.dataset.val);
+          discounts[cat] = val;
+          saveJSON(KEYS.discounts, discounts);
+          getAllItems().forEach(function (item) {
+            if (item.cat === cat && !item.isCustom) delete lessOverride[item.id];
+          });
+          saveJSON(KEYS.lessOverride, lessOverride);
+          syncDiscountInputs();
+          renderItems();
+          updateCartBar();
+          showToast(cat.replace("_", " ").toUpperCase() + ": " + val + "% Less");
+        });
+      });
+
+      document.getElementById("applyAllDefaultsBtn").addEventListener("click", function () {
+        lessOverride = {};
+        saveJSON(KEYS.lessOverride, lessOverride);
+        renderItems();
+        updateCartBar();
+        showToast("All items reset to category default %");
+      });
+
+      // Delegated events on item cards
+      document.getElementById("itemsContainer").addEventListener("click", function (e) {
+        const el = e.target.closest("[data-action]");
+        if (!el) return;
+        const act = el.dataset.action;
+        const id = el.dataset.id;
+
+        if (act === "plus") {
+          cartQty[id] = (cartQty[id] || 0) + 1;
+          renderItems();
+          updateCartBar();
+        } else if (act === "minus") {
+          const next = Math.max(0, (cartQty[id] || 0) - 1);
+          if (next === 0) delete cartQty[id]; else cartQty[id] = next;
+          renderItems();
+          updateCartBar();
+        } else if (act === "edit-rate") {
+          const item = getAllItems().find(function (x) { return x.id === id; });
+          if (!item) return;
+          editRateId = id;
+          document.getElementById("editRateLabel").textContent = item.name + (item.size ? " (" + item.size + ")" : "");
+          document.getElementById("editRateInput").value = item.mrp;
+          openModal("editRateModal");
+        } else if (act === "photo") {
+          photoTargetId = id;
+          const inp = document.getElementById("photoUploadInput");
+          inp.value = "";
+          inp.click();
+        } else if (act === "del-item") {
+          const isCustom = customItems.some(function (x) { return x.id === id; });
+          if (isCustom) {
+            customItems = customItems.filter(function (x) { return x.id !== id; });
+            saveJSON(KEYS.custom, customItems);
+          } else {
+            if (hiddenItems.indexOf(id) === -1) hiddenItems.push(id);
+            saveJSON(KEYS.hidden, hiddenItems);
+          }
+          delete cartQty[id];
+          delete itemPhotos[id];
+          saveJSON(KEYS.photos, itemPhotos);
+          renderItems();
+          updateCartBar();
+          showToast("Item removed! Account -> Reset se wapas la sakte hain");
+        }
+      });
+
+      document.getElementById("itemsContainer").addEventListener("change", function (e) {
+        const inp = e.target.closest("[data-action='less']");
+        if (!inp) return;
+        const val = Math.max(0, Math.min(95, parseFloat(inp.value) || 0));
+        lessOverride[inp.dataset.id] = val;
+        saveJSON(KEYS.lessOverride, lessOverride);
+        renderItems();
+        updateCartBar();
+      });
+
+      document.getElementById("photoUploadInput").addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (!file || !photoTargetId) return;
+        compressPhoto(file, function (dataUrl) {
+          itemPhotos[photoTargetId] = dataUrl;
+          saveJSON(KEYS.photos, itemPhotos);
+          renderItems();
+          showToast("Photo saved!");
+        });
+      });
+
+      // Sticky Bill Bar
+      document.getElementById("clearCartBtn").addEventListener("click", function () {
+        cartQty = {};
+        renderItems();
+        updateCartBar();
+        showToast("Cart cleared");
+      });
+      document.getElementById("openBillBtn").addEventListener("click", openBillModal);
+
+      // Bill Modal Actions
+      document.getElementById("copyBillBtn").addEventListener("click", function () {
+        const sum = getCartSummary();
+        if (sum.lines.length === 0) return showToast("Pehle items add karein!");
+        const cust = document.getElementById("bCustName").value.trim() || "Customer";
+        let txt = `*${profile.shopName || "Shop Bill"}*\nDate: ${getNowIST()}\nCustomer: ${cust}\n----------------\n`;
+        sum.lines.forEach(function (l, i) {
+          txt += `${i + 1}. ${l.item.name} ${l.item.size ? "(" + l.item.size + ")" : ""}\n   MRP ${formatINR(l.item.mrp)} - ${l.lessPct}% = ${formatINR(l.rateUnit)} x ${l.qty} = *${formatINR(l.lineTotal)}*\n`;
+        });
+        txt += `----------------\nTotal MRP: ${formatINR(sum.totalMrp)}\nTotal Less: -${formatINR(sum.totalLess)}\n*Final Bill: ${formatINR(sum.finalTotal)}*`;
+        copyToClipboard(txt, "WhatsApp Bill copied!");
+      });
+
+      document.getElementById("saveBillToKhataBtn").addEventListener("click", function () {
+        const sum = getCartSummary();
+        if (sum.lines.length === 0) return showToast("Pehle items add karein!");
+        const name = document.getElementById("bCustName").value.trim() || "Cash Customer";
+        const phone = document.getElementById("bCustPhone").value.trim();
+        const jama = Math.max(0, parseFloat(document.getElementById("bPaidNow").value) || 0);
+        khataEntries.unshift({
+          id: "k_" + Date.now(),
+          date: getNowIST(),
+          name: name,
+          phone: phone,
+          billAmt: sum.finalTotal,
+          jamaAmt: jama,
+          note: sum.lines.map(function (l) { return l.item.name + " x" + l.qty; }).join(", ")
+        });
+        saveJSON(KEYS.khata, khataEntries);
+        cartQty = {};
+        renderItems();
+        updateCartBar();
+        closeModal("billModal");
+        switchTab("khata");
+        showToast("Bill saved to Khata!");
+      });
+
+      // Add Custom Item
+      document.getElementById("openAddItemBtn").addEventListener("click", function () {
+        const cat = document.getElementById("nCat").value;
+        document.getElementById("nLess").value = discounts[cat] !== undefined ? discounts[cat] : 0;
+        openModal("addItemModal");
+      });
+      document.getElementById("nCat").addEventListener("change", function () {
+        const cat = document.getElementById("nCat").value;
+        document.getElementById("nLess").value = discounts[cat] !== undefined ? discounts[cat] : 0;
+      });
+      document.getElementById("addItemForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("nName").value.trim();
+        const mrp = parseFloat(document.getElementById("nMrp").value);
+        if (!name || isNaN(mrp) || mrp <= 0) return;
+        customItems.unshift({
+          id: "c_" + Date.now(),
+          cat: document.getElementById("nCat").value,
+          part: document.getElementById("nPart").value.trim(),
+          name: name,
+          size: document.getElementById("nSize").value.trim(),
+          mrp: mrp,
+          defaultLess: parseFloat(document.getElementById("nLess").value) || 0,
+          icon: "coupler",
+          isCustom: true
+        });
+        saveJSON(KEYS.custom, customItems);
+        e.target.reset();
+        closeModal("addItemModal");
+        currentCategory = "all";
+        renderCategoryBar();
+        renderItems();
+        showToast("Naya item saved!");
+      });
+
+      // Edit Rate
+      document.getElementById("editRateForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!editRateId) return;
+        const val = parseFloat(document.getElementById("editRateInput").value);
+        if (isNaN(val) || val <= 0) return;
+        priceOverride[editRateId] = val;
+        priceUpdated[editRateId] = "Updated: " + getNowIST();
+        saveJSON(KEYS.priceOverride, priceOverride);
+        saveJSON(KEYS.priceUpdated, priceUpdated);
+        closeModal("editRateModal");
+        renderItems();
+        updateCartBar();
+        showToast("Rate updated to " + formatINR(val));
+      });
+
+      // Khata Form & List Actions
+      document.getElementById("khataForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("kName").value.trim();
+        if (!name) return;
+        khataEntries.unshift({
+          id: "k_" + Date.now(),
+          date: getNowIST(),
+          name: name,
+          phone: document.getElementById("kPhone").value.trim(),
+          billAmt: parseFloat(document.getElementById("kBillAmt").value) || 0,
+          jamaAmt: parseFloat(document.getElementById("kJamaAmt").value) || 0,
+          note: document.getElementById("kNote").value.trim()
+        });
+        saveJSON(KEYS.khata, khataEntries);
+        e.target.reset();
+        renderKhata();
+        showToast("Khata entry saved!");
+      });
+
+      document.getElementById("khataList").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-kact]");
+        if (!btn) return;
+        const act = btn.dataset.kact;
+        const id = btn.dataset.id;
+        const entry = khataEntries.find(function (k) { return k.id === id; });
+        if (!entry) return;
+        if (act === "paid") {
+          entry.jamaAmt = entry.billAmt;
+          entry.date = entry.date + " (Paid)";
+          saveJSON(KEYS.khata, khataEntries);
+          renderKhata();
+          showToast("Marked as Paid!");
+        } else if (act === "del") {
+          khataEntries = khataEntries.filter(function (k) { return k.id !== id; });
+          saveJSON(KEYS.khata, khataEntries);
+          renderKhata();
+          showToast("Entry deleted");
+        } else if (act === "remind") {
+          const due = Math.max(0, (Number(entry.billAmt) || 0) - (Number(entry.jamaAmt) || 0));
+          const msg = `Namaste ${entry.name} ji,\n*${profile.shopName || "Hamari Dukaan"}* se reminder:\nBaaki Udhar: *${formatINR(due)}*\nDate: ${entry.date}\nKripya payment jama kar dein. Dhanyawad!`;
+          copyToClipboard(msg, "Reminder copied for WhatsApp!");
+        }
+      });
+
+      // Profile Form & Backup
+      document.getElementById("profileForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        profile = {
+          shopName: document.getElementById("pShopName").value.trim() || "Ashirvad Shop Calculator",
+          owner: document.getElementById("pOwner").value.trim(),
+          phone: document.getElementById("pPhone").value.trim(),
+          address: document.getElementById("pAddress").value.trim(),
+          pin: document.getElementById("pPin").value.trim()
+        };
+        saveJSON(KEYS.profile, profile);
+        document.getElementById("headerShopName").textContent = profile.shopName;
+        showToast("Shop profile saved!");
+      });
+
+      document.getElementById("exportBackupBtn").addEventListener("click", function () {
+        const data = {
+          exportedAt: getNowIST(),
+          profile: profile,
+          discounts: discounts,
+          customItems: customItems,
+          priceOverride: priceOverride,
+          khataEntries: khataEntries
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ashirvad-shop-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup JSON downloaded!");
+      });
+
+      document.getElementById("resetCatalogBtn").addEventListener("click", function () {
+        priceOverride = {};
+        priceUpdated = {};
+        lessOverride = {};
+        hiddenItems = [];
+        saveJSON(KEYS.priceOverride, priceOverride);
+        saveJSON(KEYS.priceUpdated, priceUpdated);
+        saveJSON(KEYS.lessOverride, lessOverride);
+        saveJSON(KEYS.hidden, hiddenItems);
+        renderItems();
+        updateCartBar();
+        showToast("Default Ashirvad rates & items restored!");
+      });
+
+      // PWA Install Prompt (Android Chrome)
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("installPwaBtn");
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = "block";
+      });
+      if (installBtn) {
+        installBtn.addEventListener("click", function () {
+          if (!deferredPrompt) {
+            showToast("Browser menu (⋮) → Add to Home screen karein");
+            return;
+          }
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            installBtn.style.display = "none";
+          });
+        });
+      }
+
+      // Bottom Nav & Modal Close
+      document.querySelectorAll(".nav-btn").forEach(function (b) {
+        b.addEventListener("click", function () { switchTab(b.dataset.tab); });
+      });
+
+      document.querySelectorAll("[data-close]").forEach(function (b) {
+        b.addEventListener("click", function () { closeModal(b.dataset.close); });
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(function (bg) {
+        bg.addEventListener("click", function (e) {
+          if (e.target === bg) bg.classList.remove("open");
+        });
+      });
+
+      // --- Instant Boot ---
+      loadAllState();
+      document.getElementById("headerShopName").textContent = profile.shopName || "Ashirvad Shop Calculator";
+      document.getElementById("pShopName").value = profile.shopName || "";
+      document.getElementById("pOwner").value = profile.owner || "";
+      document.getElementById("pPhone").value = profile.phone || "";
+      document.getElementById("pAddress").value = profile.address || "";
+      document.getElementById("pPin").value = profile.pin || "";
+
+      function tickClock() {
+        document.getElementById("liveISTClock").textContent = getNowIST();
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      syncDiscountInputs();
+      renderCategoryBar();
+      renderItems();
+      updateCartBar();
+      renderKhata();
+    })();
+  </script>
+</body>
+</html>
