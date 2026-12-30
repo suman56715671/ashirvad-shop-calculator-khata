@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1e3a8a"/>
+  <rect x="70" y="76" width="372" height="360" rx="56" fill="#fff"/>
+  <path d="M140 174h232v52H140zm0 112h232v52H140z" fill="#f59e0b"/>
+  <text x="256" y="405" fill="#1e3a8a" font-family="system-ui,sans-serif" font-size="58" font-weight="800" text-anchor="middle">MSKE</text>
+</svg>
